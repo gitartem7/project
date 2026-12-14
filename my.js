@@ -1,53 +1,60 @@
-"use strict";
-
 function getPrices() {
+  "use strict";
   return {
     prodTypes: [100, 200, 150],
     prodOptions: {
-      option2: 10,
-      option3: 5
+      option0: 0,
+      option1: 30,
+      option2: 50
     },
     prodProperties: {
-      prop1: 1,
-      prop2: 2
+      prop1: 40,
+      prop2: 15
     }
   };
 }
 
 function updatePrice() {
-  var s = document.getElementsByName("prodType");
-  var select = s[0];
-  var price = 0;
-  var prices = getPrices();
-  var priceIndex = parseInt(select.value, 10) - 1;
-  var radioDiv = document.getElementById("radios");
-  var checkDiv = document.getElementById("checkboxes");
-  var radios = document.getElementsByName("prodOptions");
-  var checkboxes = document.querySelectorAll("#checkboxes input");
-  var prodPrice = document.getElementById("prodPrice");
-  var i;
-  var optionPrice;
-  var propPrice;
+  "use strict";
+  var s = document.getElementsByName("prodType"),
+    select = s[0],
+    qInput = document.getElementById("quantity"),
+    optionDiv = document.getElementById("optionDiv"),
+    checkboxDiv = document.getElementById("checkboxDiv"),
+    optionSelect = document.getElementById("prodOption"),
+    checkboxes = document.querySelectorAll("#checkboxDiv input"),
+    prodPrice = document.getElementById("prodPrice"),
+    prices = getPrices(),
+    priceIndex = parseInt(select.value, 10) - 1,
+    quantity = parseInt(qInput.value, 10),
+    price = 0,
+    optionPrice = 0,
+    propPrice = 0,
+    i;
+
+  if (isNaN(quantity) || quantity < 1) {
+    quantity = 0;
+  }
 
   if (priceIndex >= 0 && priceIndex < prices.prodTypes.length) {
     price = prices.prodTypes[priceIndex];
   }
 
-  if (select.value === "3") {
-    radioDiv.style.display = "block";
-    checkDiv.style.display = "none";
+  if (select.value === "1") {
+    optionDiv.style.display = "none";
+    checkboxDiv.style.display = "none";
+  } else if (select.value === "2") {
+    optionDiv.style.display = "block";
+    checkboxDiv.style.display = "none";
 
-    for (i = 0; i < radios.length; i += 1) {
-      if (radios[i].checked) {
-        optionPrice = prices.prodOptions[radios[i].value];
-        if (typeof optionPrice === "number") {
-          price += optionPrice;
-        }
-      }
+    optionPrice = parseInt(optionSelect.value, 10);
+    if (isNaN(optionPrice)) {
+      optionPrice = 0;
     }
+    price += optionPrice;
   } else {
-    radioDiv.style.display = "none";
-    checkDiv.style.display = "block";
+    optionDiv.style.display = "none";
+    checkboxDiv.style.display = "block";
 
     for (i = 0; i < checkboxes.length; i += 1) {
       if (checkboxes[i].checked) {
@@ -59,21 +66,21 @@ function updatePrice() {
     }
   }
 
+  price = price * quantity;
   prodPrice.textContent = "Стоимость: " + price + " ₽";
 }
 
 function init() {
-  var s = document.getElementsByName("prodType");
-  var select = s[0];
-  var radios = document.getElementsByName("prodOptions");
-  var checkboxes = document.querySelectorAll("#checkboxes input");
-  var i;
+  "use strict";
+  var select = document.getElementsByName("prodType")[0],
+    qInput = document.getElementById("quantity"),
+    optionSelect = document.getElementById("prodOption"),
+    checkboxes = document.querySelectorAll("#checkboxDiv input"),
+    i;
 
   select.addEventListener("change", updatePrice);
-
-  for (i = 0; i < radios.length; i += 1) {
-    radios[i].addEventListener("change", updatePrice);
-  }
+  qInput.addEventListener("input", updatePrice);
+  optionSelect.addEventListener("change", updatePrice);
 
   for (i = 0; i < checkboxes.length; i += 1) {
     checkboxes[i].addEventListener("change", updatePrice);
