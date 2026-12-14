@@ -3,9 +3,9 @@ function getPrices() {
   return {
     prodTypes: [100, 200, 150],
     prodOptions: {
-      option0: 0,
-      option1: 30,
-      option2: 50
+      option1: 0,
+      option2: 30,
+      option3: 50
     },
     prodProperties: {
       prop1: 40,
@@ -16,23 +16,25 @@ function getPrices() {
 
 function updatePrice() {
   "use strict";
-  var s = document.getElementsByName("prodType"),
-    select = s[0],
-    qInput = document.getElementById("quantity"),
+  var prodTypeSelect = document.getElementsByName("prodType")[0],
+    quantityInput = document.getElementById("quantity"),
     optionDiv = document.getElementById("optionDiv"),
     checkboxDiv = document.getElementById("checkboxDiv"),
     optionSelect = document.getElementById("prodOption"),
     checkboxes = document.querySelectorAll("#checkboxDiv input"),
     prodPrice = document.getElementById("prodPrice"),
     prices = getPrices(),
-    priceIndex = parseInt(select.value, 10) - 1,
-    quantity = parseInt(qInput.value, 10),
+    priceIndex = parseInt(prodTypeSelect.value, 10) - 1,
+    quantity = 0,
     price = 0,
     optionPrice = 0,
     propPrice = 0,
     i;
 
-  if (isNaN(quantity) || quantity < 1) {
+  if (/^\d+$/.test(quantityInput.value)) {
+    quantity = parseInt(quantityInput.value, 10);
+  }
+  if (quantity < 1) {
     quantity = 0;
   }
 
@@ -40,22 +42,16 @@ function updatePrice() {
     price = prices.prodTypes[priceIndex];
   }
 
-  if (select.value === "1") {
-    optionDiv.style.display = "none";
-    checkboxDiv.style.display = "none";
-  } else if (select.value === "2") {
+  if (prodTypeSelect.value === "2") {
     optionDiv.style.display = "block";
     checkboxDiv.style.display = "none";
-
-    optionPrice = parseInt(optionSelect.value, 10);
-    if (isNaN(optionPrice)) {
-      optionPrice = 0;
+    optionPrice = prices.prodOptions[optionSelect.value];
+    if (typeof optionPrice === "number") {
+      price += optionPrice;
     }
-    price += optionPrice;
-  } else {
+  } else if (prodTypeSelect.value === "3") {
     optionDiv.style.display = "none";
     checkboxDiv.style.display = "block";
-
     for (i = 0; i < checkboxes.length; i += 1) {
       if (checkboxes[i].checked) {
         propPrice = prices.prodProperties[checkboxes[i].name];
@@ -64,22 +60,31 @@ function updatePrice() {
         }
       }
     }
+  } else {
+    optionDiv.style.display = "none";
+    checkboxDiv.style.display = "none";
   }
 
-  price = price * quantity;
-  prodPrice.textContent = "Стоимость: " + price + " ₽";
+  prodPrice.textContent = "Стоимость: " + (price * quantity) + " ₽";
+}
+
+function stopSubmit(event) {
+  "use strict";
+  event.preventDefault();
 }
 
 function init() {
   "use strict";
-  var select = document.getElementsByName("prodType")[0],
-    qInput = document.getElementById("quantity"),
+  var form = document.getElementById("calc-form"),
+    prodTypeSelect = document.getElementsByName("prodType")[0],
+    quantityInput = document.getElementById("quantity"),
     optionSelect = document.getElementById("prodOption"),
     checkboxes = document.querySelectorAll("#checkboxDiv input"),
     i;
 
-  select.addEventListener("change", updatePrice);
-  qInput.addEventListener("input", updatePrice);
+  form.addEventListener("submit", stopSubmit);
+  prodTypeSelect.addEventListener("change", updatePrice);
+  quantityInput.addEventListener("input", updatePrice);
   optionSelect.addEventListener("change", updatePrice);
 
   for (i = 0; i < checkboxes.length; i += 1) {
