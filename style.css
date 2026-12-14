@@ -55,8 +55,13 @@ input[type="number"]:focus {
   border-color: #a51c23;
 }
 
-.col > label:not(:first-child) {
+.extra {
   margin-top: 14px;
+}
+
+#optionDiv,
+#checkboxDiv {
+  display: none;
 }
 
 .group-title {
@@ -66,22 +71,20 @@ input[type="number"]:focus {
   color: #2b2b2b;
 }
 
-#checkboxDiv {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-#checkboxDiv label {
+.check-label {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 0;
+  margin: 0 0 6px;
   font-size: 15px;
   cursor: pointer;
 }
 
-#checkboxDiv input {
+.check-label:last-child {
+  margin-bottom: 0;
+}
+
+.check-label input {
   margin: 0;
 }
 
