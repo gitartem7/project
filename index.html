@@ -17,25 +17,29 @@
           <option value="2">Кофе — 200 ₽</option>
           <option value="3">Подарочный набор — 150 ₽</option>
         </select>
-
-        <label for="quantity">Количество:</label>
-        <input id="quantity" name="quantity" type="number" min="1" step="1" value="1">
       </div>
 
       <div class="col">
-        <div id="optionDiv">
+        <label for="quantity">Количество:</label>
+        <input id="quantity" name="quantity" type="number" min="1" step="1" value="1">
+
+        <div id="optionDiv" class="extra">
           <label for="prodOption">Опция кофе:</label>
           <select id="prodOption" name="prodOption">
-            <option value="0">Без добавок (+0 ₽)</option>
-            <option value="30">С молоком (+30 ₽)</option>
-            <option value="50">С сиропом (+50 ₽)</option>
+            <option value="option1">Без добавок (+0 ₽)</option>
+            <option value="option2">С молоком (+30 ₽)</option>
+            <option value="option3">С сиропом (+50 ₽)</option>
           </select>
         </div>
 
-        <div id="checkboxDiv">
-          <span class="group-title">Свойство набора:</span>
-          <label><input type="checkbox" name="prop1"> Подарочная упаковка (+40 ₽)</label>
-          <label><input type="checkbox" name="prop2"> Открытка (+15 ₽)</label>
+        <div id="checkboxDiv" class="extra">
+          <span class="group-title">Свойства набора:</span>
+          <label class="check-label">
+            <input type="checkbox" name="prop1"> Подарочная упаковка (+40 ₽)
+          </label>
+          <label class="check-label">
+            <input type="checkbox" name="prop2"> Открытка (+15 ₽)
+          </label>
         </div>
       </div>
     </form>
