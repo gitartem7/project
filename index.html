@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Калькулятор стоимости товара</title>
   <link rel="stylesheet" href="style.css">
+  <script src="jquery-3.4.1.min.js" defer></script>
   <script src="my.js" defer></script>
+  <script src="lab7.js" defer></script>
 </head>
 <body>
   <main class="page">
@@ -45,6 +47,50 @@
     </form>
 
     <div id="prodPrice" class="result">Стоимость: 100 ₽</div>
+
+    <section class="gallery" id="gallery" aria-label="Галерея изображений">
+      <div class="gallery-row">
+        <button id="gallery-prev" class="gallery-arrow" type="button" aria-label="Предыдущая страница">
+          &#8592;
+        </button>
+
+        <div class="gallery-viewport">
+          <div id="gallery-track" class="gallery-track">
+            <div class="gallery-slide">
+              <img src="img1.jpg" alt="Чай с облепихой и апельсином">
+            </div>
+            <div class="gallery-slide">
+              <img src="img2.jpg" alt="Кот с чашкой чая и конфетами">
+            </div>
+            <div class="gallery-slide">
+              <img src="img3.jpg" alt="Латте-арт на деревянном столике">
+            </div>
+            <div class="gallery-slide">
+              <img src="img4.jpg" alt="Латте-арт в бежевой чашке">
+            </div>
+            <div class="gallery-slide">
+              <img src="img5.jpg" alt="Пряничные человечки на противне">
+            </div>
+            <div class="gallery-slide">
+              <img src="img6.jpg" alt="Печенье с шоколадной крошкой">
+            </div>
+            <div class="gallery-slide">
+              <img src="img7.jpg" alt="Новогодние подарки с леденцами">
+            </div>
+            <div class="gallery-slide">
+              <img src="img8.jpg" alt="Новогодняя подарочная коробка">
+            </div>
+          </div>
+        </div>
+
+        <button id="gallery-next" class="gallery-arrow" type="button" aria-label="Следующая страница">
+          &#8594;
+        </button>
+      </div>
+
+      <div id="gallery-pager" class="gallery-pager"></div>
+      <div id="gallery-status" class="gallery-status"></div>
+    </section>
   </main>
 </body>
 </html>
